@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
+
+  --color-ivory: #FFFDF9;
+  --color-cream: #FDF6F0;
+  --color-blush: #FBEAE8;
+  --color-blush-deep: #F3D3D0;
+  --color-champagne: #C9A46C;
+  --color-champagne-dark: #9B743B;
+  --color-rose-warm: #B76E79;
+  --color-rose-deep: #8C4250;
+  --color-espresso: #332022;
+  --color-espresso-muted: #654A4E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-serif);
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a {
+    outline-color: var(--color-rose-deep);
+  }
+}
+
+.font-script {
+  font-family: "Great Vibes", cursive;
+}
+
+.font-editorial {
+  font-family: "Lora", Georgia, serif;
+}
+
+/* Gentle compositor-only floating animations */
+@keyframes float-petal {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(28px, 46vh, 0) rotate(140deg);
+    opacity: 0.6;
+  }
+  88% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-18px, 105vh, 0) rotate(310deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes soft-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes rise-hug-heart {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 24px), -88vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: float-petal var(--petal-duration, 18s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sway {
+  animation: gentle-sway 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-breathe {
+  animation: soft-breathe 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hug-heart {
+  animation: rise-hug-heart var(--hug-duration, 3.6s) cubic-bezier(0.16, 1, 0.3, 1) var(--hug-delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-petal,
+  .animate-sway,
+  .animate-breathe {
+    animation: none !important;
+  }
+
+  .animate-hug-heart {
+    animation-duration: 0.01ms !important;
+  }
+}
